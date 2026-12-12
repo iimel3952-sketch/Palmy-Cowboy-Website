@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Palmy Cowboy — Boots, Hats & Bootcut Jeans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f6efe3; --bg2:#efe4d0; --surface:#fffaf0; --surface2:#f3e9d7;
+    --ink:#2b1c10; --ink2:#5d4a35; --line:#ddcdb2;
+    --rust:#b23a17; --rust-ink:#ffffff;
+    --teal:#0f6b74; --teal-soft:#dceeed;
+    --saddle:#7a4a21; --gold:#c98a1b;
+    --sale:#a31621;
+    --shadow:0 10px 30px rgba(60,35,10,.14);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1c130c; --bg2:#241910; --surface:#2a1d12; --surface2:#332416;
+      --ink:#f4e9d6; --ink2:#c9b394; --line:#4a3823;
+      --rust:#e0683c; --rust-ink:#1c130c;
+      --teal:#4fb3bc; --teal-soft:#17393c;
+      --saddle:#d29a5b; --gold:#e0a83e;
+      --sale:#ff8f96;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:16px; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  h1,h2,h3,.slab{font-family:"Zilla Slab", Georgia, serif; line-height:1.12; margin:0}
+  a{color:var(--teal)}
+  img{display:block; max-width:100%}
+  button, select, input{font:inherit; min-height:44px}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 18px}
+
+  /* top bar */
+  .topbar{position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex; align-items:center; gap:14px; padding:10px 0}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink)}
+  .brand-mark{width:40px; height:40px; border-radius:10px; background:var(--rust); color:var(--rust-ink); display:grid; place-items:center; font-family:"Zilla Slab",serif; font-weight:700; font-size:20px}
+  .brand b{font-family:"Zilla Slab",serif; font-size:21px; letter-spacing:.2px; display:block; line-height:1}
+  .brand span{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink2)}
+  .topnav{margin-left:auto; display:flex; gap:4px; flex-wrap:wrap}
+  .topnav a{color:var(--ink); text-decoration:none; font-weight:600; font-size:14px; padding:10px 12px; border-radius:10px; min-height:44px; display:inline-flex; align-items:center}
+  .topnav a:hover{background:var(--surface2)}
+  .shortlist-pill{background:var(--surface2); border:1px solid var(--line); border-radius:999px; padding:8px 14px; font-weight:700; font-size:14px; display:inline-flex; align-items:center; gap:6px; min-height:44px}
+  @media (max-width:760px){ .topnav{display:none} }
+
+  /* hero */
+  .hero{padding:34px 0 8px}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 1fr; gap:28px; align-items:center}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr} }
+  .hero h1{font-size:clamp(38px, 6vw, 62px); font-weight:700}
+  .hero h1 em{font-style:normal; color:var(--rust)}
+  .hero p.lede{font-size:18px; color:var(--ink2); margin:16px 0 20px; max-width:34em}
+  .size-chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px}
+  .chip{background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:8px 14px; font-weight:600; font-size:14px}
+  .chip strong{color:var(--rust)}
+  .hero-cta{display:flex; gap:10px; flex-wrap:wrap}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:12px 20px; border-radius:12px; font-weight:700; text-decoration:none; border:1px solid transparent; cursor:pointer}
+  .btn-rust{background:var(--rust); color:var(--rust-ink)}
+  .btn-ghost{background:var(--surface); color:var(--ink); border-color:var(--line)}
+  .hero-img{border-radius:20px; overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--line)}
+  .hero-img img{width:100%; height:100%; object-fit:cover; aspect-ratio:4/3}
+  .hero-note{margin-top:12px; font-size:13px; color:var(--ink2)}
+
+  section{padding:38px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:6px}
+  .sec-head h2{font-size:clamp(26px,4vw,36px); font-weight:700}
+  .sec-sub{color:var(--ink2); margin:4px 0 20px; max-width:46em}
+
+  /* spotlight */
+  .spot-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media (max-width:900px){ .spot-grid{grid-template-columns:1fr} }
+  .spot{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column}
+  .spot .ph{background:#fff; aspect-ratio:4/3; display:grid; place-items:center; overflow:hidden}
+  .spot .ph img{width:100%; height:100%; object-fit:contain; padding:10px}
+  .spot .bd{padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1}
+  .tagrow{display:flex; gap:6px; flex-wrap:wrap}
+  .tag{font-size:12px; font-weight:700; letter-spacing:.04em; padding:4px 9px; border-radius:999px; background:var(--teal-soft); color:var(--teal)}
+  .tag.size8{background:var(--rust); color:var(--rust-ink)}
+  .tag.sale{background:transparent; color:var(--sale); border:1px solid var(--sale)}
+  .spot h3{font-size:21px}
+  .spot p{margin:0; color:var(--ink2); font-size:14.5px}
+  .price-row{display:flex; align-items:baseline; gap:10px; margin-top:auto; padding-top:6px}
+  .price{font-family:"Zilla Slab",serif; font-size:24px; font-weight:700}
+  .was{color:var(--ink2); text-decoration:line-through; font-size:15px}
+  .store{font-size:13px; color:var(--ink2)}
+  .card-link{margin-top:10px; display:inline-flex; align-items:center; gap:6px; font-weight:700; color:var(--rust); text-decoration:none; min-height:44px}
+  .card-link:hover{text-decoration:underline}
+
+  /* catalog controls */
+  .controls{position:sticky; top:65px; z-index:30; background:var(--bg); padding:12px 0; border-bottom:1px solid var(--line)}
+  @media (max-width:760px){ .controls{top:61px} }
+  .controls-row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+  .fchip{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:10px 16px; font-weight:700; cursor:pointer; min-height:44px}
+  .fchip[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .fchip.size8[aria-pressed="true"]{background:var(--rust); color:var(--rust-ink); border-color:var(--rust)}
+  .searchbox{flex:1 1 200px; min-width:0; display:flex}
+  .searchbox input{flex:1; min-width:0; width:100%; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:12px; padding:10px 14px; min-height:44px}
+  .sortsel{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:12px; padding:10px 12px; min-height:44px; font-weight:600}
+  .count-line{color:var(--ink2); font-size:14px; margin:14px 0 0}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; padding:18px 0 8px}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; text-decoration:none; color:var(--ink); transition:transform .15s ease, box-shadow .15s ease}
+  .card:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+  .card .ph{background:#fff; aspect-ratio:1/1; overflow:hidden; position:relative}
+  .card .ph img{width:100%; height:100%; object-fit:cover}
+  .card .bd{padding:14px 16px 16px; display:flex; flex-direction:column; gap:6px; flex:1}
+  .card h3{font-size:18px; font-weight:600}
+  .card .note{color:var(--ink2); font-size:13.5px; margin:0}
+  .heart{position:absolute; top:8px; right:8px; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:rgba(255,255,255,.92); color:#7a4a21; font-size:19px; cursor:pointer; display:grid; place-items:center; z-index:2}
+  .heart.on{background:var(--rust); color:#fff; border-color:var(--rust)}
+  .empty{display:none; padding:34px; text-align:center; color:var(--ink2); border:1px dashed var(--line); border-radius:var(--radius); margin:18px 0}
+
+  /* outfit builder */
+  .builder{background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:22px; box-shadow:var(--shadow)}
+  .builder-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  @media (max-width:700px){ .builder-grid{grid-template-columns:1fr} }
+  .field label{display:block; font-weight:700; font-size:14px; margin-bottom:6px}
+  .field select{width:100%; border:1px solid var(--line); border-radius:12px; background:var(--bg); color:var(--ink); padding:10px 12px; min-height:48px}
+  .builder-total{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:20px; padding-top:18px; border-top:1px dashed var(--line)}
+  .builder-total .t{font-family:"Zilla Slab",serif; font-size:32px; font-weight:700}
+  .builder-total p{margin:0; color:var(--ink2); font-size:14px}
+
+  /* fit guide */
+  .fit-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media (max-width:900px){ .fit-grid{grid-template-columns:1fr} }
+  .fit{background:var(--surface2); border-radius:var(--radius); padding:20px}
+  .fit h3{font-size:20px; margin-bottom:8px}
+  .fit p{margin:0 0 8px; color:var(--ink2); font-size:14.5px}
+  .fit p:last-child{margin-bottom:0}
+  .fit b{color:var(--ink)}
+
+  /* app */
+  .app-grid{display:grid; grid-template-columns:1fr 340px; gap:30px; align-items:center}
+  @media (max-width:860px){ .app-grid{grid-template-columns:1fr; justify-items:center} }
+  .app-copy ul{margin:14px 0 0; padding-left:20px; color:var(--ink2)}
+  .app-copy li{margin-bottom:8px}
+  .app-copy li b{color:var(--ink)}
+  .phone{width:320px; max-width:92vw; border-radius:38px; border:10px solid #17100a; background:var(--bg); overflow:hidden; box-shadow:var(--shadow)}
+  @media (prefers-color-scheme: dark){ .phone{border-color:#000} }
+  .phone-head{background:var(--rust); color:var(--rust-ink); padding:16px 16px 12px}
+  .phone-head .slab{font-size:20px; font-weight:700}
+  .phone-head small{display:block; opacity:.85; font-size:12px; margin-top:2px}
+  .phone-tabs{display:flex; gap:6px; padding:10px 12px 4px; flex-wrap:wrap}
+  .ptab{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:8px 12px; font-weight:700; font-size:13px; cursor:pointer; min-height:40px}
+  .ptab[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
+  .phone-list{max-height:380px; overflow:auto; padding:8px 12px 14px; display:flex; flex-direction:column; gap:10px}
+  .prow{display:flex; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:8px; text-decoration:none; color:var(--ink); align-items:center}
+  .prow img{width:58px; height:58px; object-fit:cover; border-radius:8px; background:#fff}
+  .prow .n{font-weight:600; font-size:13.5px; line-height:1.25}
+  .prow .p{font-family:"Zilla Slab",serif; font-weight:700; font-size:15px}
+  .prow .s{font-size:11.5px; color:var(--ink2)}
+
+  footer{margin-top:48px; border-top:1px solid var(--line); background:var(--bg2); padding:28px 0 40px}
+  footer p{color:var(--ink2); font-size:14px; margin:0 0 8px; max-width:52em}
+  footer .slab{font-size:20px; color:var(--ink); margin-bottom:8px}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="Palmy Cowboy home">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span><b>Palmy Cowboy</b><span>Palmy Flask · Western Shop</span></span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#size8">Size 8 Boots</a>
+      <a href="#catalog">Catalog</a>
+      <a href="#outfit">Outfit Builder</a>
+      <a href="#fit">Fit Guide</a>
+      <a href="#app">The App</a>
+    </nav>
+    <span class="shortlist-pill" id="shortlistPill" title="Items you tapped the heart on, this visit only">♥ <span id="shortlistCount">0</span> saved</span>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>Boots, hats &amp; bootcut jeans — <em>picked in your size.</em></h1>
+        <p class="lede">Palmy Cowboy is Ji's western shop: a hand-picked catalog of real boots, hats, bootcut jeans, snap shirts and belts from the stores that sell them. No house prices, no knockoffs — every card links straight to the store page with the store's own price.</p>
+        <div class="size-chips" aria-label="Ji's sizes">
+          <span class="chip">Boots: <strong>US 8</strong></span>
+          <span class="chip">Shoes: <strong>US 8.5</strong></span>
+          <span class="chip">Home turf: <strong>Gulf Breeze, FL</strong></span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-rust" href="#size8">Shop size 8 boots</a>
+          <a class="btn btn-ghost" href="#catalog">Browse the full catalog</a>
+        </div>
+        <p class="hero-note">Prices below were checked at the stores on Dec 12, 2026. Stores set their own prices and stock — the store page is always the final word.</p>
+      </div>
+      <div class="hero-img">
+        <img src="assets/hero.webp" alt="Illustration of cowboy boots, a felt hat, folded jeans and a tooled belt on a crate in the desert at sunset" />
+      </div>
+    </div>
+  </div>
+
+  <!-- SIZE 8 SPOTLIGHT -->
+  <section id="size8" class="wrap">
+    <div class="sec-head"><h2>Size 8 spotlight</h2></div>
+    <p class="sec-sub">Ji wears a boot size 8 (shoe 8.5), so the boot wall leads with the three pairs that earned their spot: the all-day Rambler, the wide-square-toe Sport Western, and the premium Tecovas Dusty. On each store page, pick <b>size 8</b> — size-by-size stock lives there, not here. The Rambler is the round-toe comfort pick for long days on your feet; the other two are square toes.</p>
+    <div class="spot-grid" id="spotGrid"></div>
+  </section>
+
+  <!-- CATALOG -->
+  <section id="catalog" class="wrap">
+    <div class="sec-head"><h2>The catalog</h2></div>
+    <p class="sec-sub">17 real products across boots, hats, bootcut jeans, shirts and belts. Tap a card to see it in Muse, or use the store link on the card to buy it at the store. Tap the ♥ to keep a shortlist for this visit.</p>
+    <div class="controls">
+      <div class="controls-row" role="group" aria-label="Catalog filters">
+        <button class="fchip" data-filter="all" aria-pressed="true">All</button>
+        <button class="fchip" data-filter="boots" aria-pressed="false">Boots</button>
+        <button class="fchip" data-filter="hats" aria-pressed="false">Hats</button>
+        <button class="fchip" data-filter="jeans" aria-pressed="false">Bootcut jeans</button>
+        <button class="fchip" data-filter="shirts" aria-pressed="false">Shirts &amp; belts</button>
+        <button class="fchip size8" data-filter="size8" aria-pressed="false">★ Size 8 boots</button>
+        <span class="searchbox"><label class="sr-only" for="q">Search the catalog</label><input id="q" type="search" placeholder="Search boots, brands, hats…" autocomplete="off" /></span>
+        <label class="sr-only" for="sort">Sort products</label>
+        <select class="sortsel" id="sort">
+          <option value="featured">Featured</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+      <p class="count-line" id="countLine" aria-live="polite"></p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="emptyState">Nothing matches that search. Try a brand — Ariat, Wrangler, Tecovas, Resistol — or clear the filters.</div>
+  </section>
+
+  <!-- OUTFIT BUILDER -->
+  <section id="outfit" class="wrap">
+    <div class="sec-head"><h2>Build the full outfit</h2></div>
+    <p class="sec-sub">One boot, one hat, one jean, one top layer. The total adds up the stores' own prices for exactly what you picked — then each piece links to its store.</p>
+    <div class="builder">
+      <div class="builder-grid">
+        <div class="field"><label for="selBoot">Boots</label><select id="selBoot"></select></div>
+        <div class="field"><label for="selHat">Hat</label><select id="selHat"></select></div>
+        <div class="field"><label for="selJean">Bootcut jeans</label><select id="selJean"></select></div>
+        <div class="field"><label for="selTop">Shirt or belt</label><select id="selTop"></select></div>
+      </div>
+      <div class="builder-total">
+        <div><div style="font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink2)">Outfit total</div><div class="t" id="outfitTotal">$0.00</div></div>
+        <p id="outfitBreakdown"></p>
+      </div>
+      <div id="outfitLinks" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- FIT GUIDE -->
+  <section id="fit" class="wrap">
+    <div class="sec-head"><h2>Fit guide</h2></div>
+    <p class="sec-sub">Three things that decide whether western gear actually gets worn.</p>
+    <div class="fit-grid">
+      <div class="fit">
+        <h3>Boots: 8 in boots, 8.5 in shoes</h3>
+        <p>Ji's shoe size is <b>8.5</b> and his boot size is <b>8</b> — boots run about a half size bigger than sneakers, and a good boot should slip a little at the heel when new, then settle as the leather breaks in.</p>
+        <p><b>Round toe</b> (Rambler, Temple Roper) is the all-day comfort shape. <b>Square toe</b> (Sport Western, Dusty, Frontier) gives toes more room side-to-side and a modern look. If you're between widths, D is standard; EE is wide.</p>
+      </div>
+      <div class="fit">
+        <h3>Hats: felt for cool, straw for Florida</h3>
+        <p><b>Felt</b> (Amarillo Sky 4X wool, Corral 4X buffalo, Mustang Trail 3X) is the dressier, cooler-weather hat. <b>Straw</b> (Bangora) is the Gulf Coast summer hat — light, vented, and a third of the price.</p>
+        <p>Hat sizes run in eighths (7, 7⅛, 7¼…). Measure around your head just above the ears and match the store's chart on the product page before ordering.</p>
+      </div>
+      <div class="fit">
+        <h3>Why bootcut?</h3>
+        <p>Bootcut jeans are cut slim through the thigh, then open just enough at the hem to fall cleanly over a boot shaft — no bunching, no stuffing jeans inside the boot.</p>
+        <p><b>Relaxed</b> (Wrangler Admiral, Ariat M4) is the everyday fit. <b>Slim bootcut</b> (Wrangler Retro) sits closer for a sharper line. Black denim (Ariat Hansen) dresses the whole outfit up a notch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section id="app" class="wrap">
+    <div class="app-grid">
+      <div class="app-copy">
+        <div class="sec-head"><h2>Palmy Cowboy, in your pocket</h2></div>
+        <p class="sec-sub" style="margin-bottom:0">The website and the app are the same shop. The phone on the right is a working preview of the app — same catalog, same real store prices, same links out to buy.</p>
+        <ul>
+          <li><b>Size 8 first:</b> the app opens on the boot wall with Ji's size highlighted, so the shortlist is never buried.</li>
+          <li><b>Same 17 products:</b> boots, hats, bootcut jeans, shirts and belts — nothing in the app that isn't on this page.</li>
+          <li><b>Store-direct buying:</b> every tap goes to the store's own page (Ariat, Wrangler, Cavender's, Scheels and the rest). Palmy Cowboy never takes payment or marks a price up.</li>
+          <li><b>Shortlist hearts</b> work the same in both — tap ♥ on anything to keep it in view while you compare.</li>
+        </ul>
+      </div>
+      <div class="phone" aria-label="Palmy Cowboy app preview">
+        <div class="phone-head"><span class="slab">Palmy Cowboy</span><small>Boots · Hats · Bootcut jeans — size 8 highlighted</small></div>
+        <div class="phone-tabs" role="group" aria-label="App categories">
+          <button class="ptab" data-pfilter="all" aria-pressed="true">All</button>
+          <button class="ptab" data-pfilter="boots" aria-pressed="false">Boots</button>
+          <button class="ptab" data-pfilter="hats" aria-pressed="false">Hats</button>
+          <button class="ptab" data-pfilter="jeans" aria-pressed="false">Jeans</button>
+          <button class="ptab" data-pfilter="shirts" aria-pressed="false">More</button>
+        </div>
+        <div class="phone-list" id="phoneList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="slab">Palmy Cowboy — a Palmy Flask shop</p>
+    <p>Every product on this page is a real item sold by the store named on its card, at the price that store showed on Dec 12, 2026. Prices, sales and size-by-size stock change at the store — check the store page before you buy. Palmy Cowboy doesn't sell, ship or take payment for these items; the store does.</p>
+    <p>Built for Ji in Gulf Breeze, Florida. Boots size 8 · shoes 8.5 · round toe for all day, square toe when you want the room.</p>
+  </div>
+</footer>
+
+<script>
+/* Muse shopping: opens a product's details in the Muse app showing this page.
+   Keep this file unchanged; /opt/muse/assets/artifacts/references/product-cards.md
+   describes its API. Where no Muse app can open the details (a plain browser,
+   a shared copy), product links open the merchant page. */
+(function () {
+  "use strict";
+  if (window.museShopping) return;
+
+  var MAX_PRODUCT_JSON_LENGTH = 16384;
+  var webHostOpensProducts = false;
+  var boundProducts = new WeakMap();
+
+  // The web app announces what it handles once the page loads, so a page in
+  // any other frame never posts a request nobody will answer.
+  if (window.parent !== window) {
+    window.addEventListener("message", function (event) {
+      if (event.source !== window.parent) return;
+      var data = event.data;
+      if (!data || data.type !== "hatch:space:capabilities" || data.version !== 1) return;
+      webHostOpensProducts =
+        Array.isArray(data.capabilities) && data.capabilities.indexOf("open_product") !== -1;
+    });
+  }
+
+  function iosHandler() {
+    var webkit = window.webkit;
+    return (webkit && webkit.messageHandlers && webkit.messageHandlers.hatchSpacesShoppingKit) || null;
+  }
+
+  function androidBridge() {
+    var bridge = window._fwaSpacesShoppingKit;
+    return bridge && typeof bridge.openProduct === "function" ? bridge : null;
+  }
+
+  function canOpenProduct() {
+    return iosHandler() !== null || androidBridge() !== null || webHostOpensProducts;
+  }
+
+  function productJson(product) {
+    if (!product || typeof product !== "object") return null;
+    if (typeof product.name !== "string" || typeof product.url !== "string") return null;
+    if (!/^https?:\/\//i.test(product.url)) return null;
+    // Clients decode the record as a widget card, which needs absolute links.
+    if (product.image_url != null && product.image_url !== "" &&
+        !(typeof product.image_url === "string" && /^https?:\/\//i.test(product.image_url))) {
+      return null;
+    }
+    var json = JSON.stringify(product);
+    return json.length <= MAX_PRODUCT_JSON_LENGTH ? json : null;
+  }
+
+  function openProduct(product) {
+    var json = productJson(product);
+    if (json === null) {
+      return Promise.reject(new DOMException("Not a product card", "DataError"));
+    }
+    var handler = iosHandler();
+    if (handler !== null) {
+      return Promise.resolve(
+        handler.postMessage({ action: "open_product", product: JSON.parse(json) })
+      ).then(function () {});
+    }
+    var bridge = androidBridge();
+    if (bridge !== null) {
+      var result;
+      try {
+        result = bridge.openProduct(String(window.__fbAndroidBridgeAuthToken || ""), json);
+      } catch (error) {
+        result = null;
+      }
+      return result === "ok"
+        ? Promise.resolve()
+        : Promise.reject(new DOMException("Muse could not open the product", "AbortError"));
+    }
+    if (webHostOpensProducts) {
+      window.parent.postMessage(
+        { type: "hatch:space:open-product", version: 1, product: JSON.parse(json) },
+        "*"
+      );
+      return Promise.resolve();
+    }
+    return Promise.reject(new DOMException("No Muse app can open products here", "NotSupportedError"));
+  }
+
+  function bindProduct(element, product) {
+    boundProducts.set(element, product);
+  }
+
+  function boundProductFor(target) {
+    for (var node = target; node && node !== document; node = node.parentNode) {
+      if (boundProducts.has(node)) return { element: node, product: boundProducts.get(node) };
+    }
+    return null;
+  }
+
+  document.addEventListener("click", function (event) {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var bound = boundProductFor(event.target);
+    if (bound === null || !canOpenProduct()) return;
+    event.preventDefault();
+    openProduct(bound.product).catch(function () {
+      window.open(bound.product.url, "_blank", "noopener");
+    });
+  });
+
+  Object.defineProperty(window, "museShopping", {
+    value: Object.freeze({
+      get canOpenProduct() {
+        return canOpenProduct();
+      },
+      openProduct: openProduct,
+      bindProduct: bindProduct
+    })
+  });
+})();
+</script>
+
+<script>
+"use strict";
+/* Catalog data — every price, name and link was pulled from the store's own
+   listing on Dec 12, 2026. Local photos in assets/ are copies of each store's
+   product photo; image_url keeps the store's original photo URL for Muse's
+   product details. */
+var PRODUCTS = [
+  { id:"5304385772945529", cat:"boots", brand:"Ariat", name:"Rambler Western Boot", price:"$189.95", sale:null, store:"Ariat.com",
+    url:"https://www.ariat.com/10002317.html", img:"assets/boot-rambler.jpg",
+    remote:"https://scontent-lga3-2.xx.fbcdn.net/v/t45.5328-4/296455812_7911863692189021_5641393735924522207_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=657aed&_nc_ohc=YdEbHPQiVEcQ7kNvwGe1zlo&_nc_oc=Adqa1Re2lJOu-xP_lHcGLrojshDURLlJPVwt_gvowCf8iIgE1zYUbBsDqNsW3fnwf1Tc8UZ7wGQ8bX_XbuSQQDo_&_nc_zt=23&_nc_ht=scontent-lga3-2.xx&_nc_gid=PORhlYNN0dPI1go36wEYsw&oh=00_AQWlwofSrHQy2-BWN_h9KrpGJu-IFN1NDbx3AFMOscTtKg&oe=6B230B61",
+    note:"Unlined leather with a broken-in feel, ATS support and a Duratread sole. The round-toe all-day comfort pick.", tags:["Size 8 pick","Round toe"] },
+  { id:"1717020201753609", cat:"boots", brand:"Ariat", name:"Sport Western Wide Square Toe Cowboy Boot", price:"$189.95", sale:null, store:"Ariat.com",
+    url:"https://www.ariat.com/10016292.html", img:"assets/boot-sport-western.jpg",
+    remote:"https://scontent-lga3-2.xx.fbcdn.net/v/t45.5328-4/496725564_666907132855222_1748943528823770870_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=657aed&_nc_ohc=MaLsV03YQ7wQ7kNvwHZU9Wo&_nc_oc=AdrKXYUmcSC2dJG2JUIhowJwFmOyLmguFwoFzZn30T2h-hfY9mZC34gcgQngTj_xe_CZEWJFSYxDcEQxyTl5pbJY&_nc_zt=23&_nc_ht=scontent-lga3-2.xx&_nc_gid=PORhlYNN0dPI1go36wEYsw&oh=00_AQWN08KeFe0DEF0xtCXSXzBmKruJwHHtpyZV-CBPdSzCag&oe=6B23174E",
+    note:"Ariat's best-selling square toe: cushioned insole, durable rubber outsole, classic styling that works every day.", tags:["Size 8 pick","Square toe"] },
+  { id:"28252198004476055", cat:"boots", brand:"Tecovas", name:"Tecovas The Dusty — Cigar Cowhide", price:"$275", sale:null, store:"Jack's Western",
+    url:"https://jackswestern.com/products/tecovas-the-dusty?variant=49105661198613", img:"assets/boot-dusty.jpg",
+    remote:"https://scontent-lga3-2.xx.fbcdn.net/v/t45.5328-4/534597171_789072730167173_41968461942058815_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=657aed&_nc_ohc=UEWwhQ66bOsQ7kNvwGQGd9O&_nc_oc=AdoCfDzNqH09k5yHQwAQz5JhmQpkRLfAiTIyanAE0bbUxAhjqPA3eI_JqP0l3wyMFQ-i28ssXkmtfhPwuhkUxJ6U&_nc_zt=23&_nc_ht=scontent-lga3-2.xx&_nc_gid=PORhlYNN0dPI1go36wEYsw&oh=00_AQWlB6-Q0ZtljbTBdai48fUZvV9GMTB2gkG3zSYrkBWevg&oe=6B22FEDA",
+    note:"The premium pick: cowhide, broad square toe, 11-inch lambskin-lined shaft, Goodyear welt, rubber sole.", tags:["Size 8 pick","Premium"] },
+  { id:"7075907475811590", cat:"boots", brand:"Justin Boots", name:"Temple 10\" Roper — Clay Brown", price:"$134.95", sale:null, store:"JustinBoots.com",
+    url:"https://www.JustinBoots.com/en/Temple%2010%20Roper%20-14943.html?dwvar_14943_color=Clay%20Brown&dwvar_14943_width=EE", img:"assets/boot-temple.jpg",
+    remote:"https://scontent-lga3-3.xx.fbcdn.net/v/t45.5328-4/424922587_6952171754893405_3509815116851817555_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=657aed&_nc_ohc=o3j4k3uK3ukQ7kNvwHJdtQr&_nc_oc=AdobXs29UIWZH563nCuwrCMh9mBhZZGWZy-tOL4NMANrV2P0v75s3dMJy2CcgXs13cQYfr7LvFnAA7pu87PXyIRi&_nc_zt=23&_nc_ht=scontent-lga3-3.xx&_nc_gid=PORhlYNN0dPI1go36wEYsw&oh=00_AQVU7xMa2lahLUqnve4WyLkuzTATGCA9ee7pna3uH43YzA&oe=6B232A31",
+    note:"10-inch roper with a wide round toe and cushioned insole. Distressed leather, lived-in look from day one.", tags:["Roper","Round toe"] },
+  { id:"27127653866932571", cat:"boots", brand:"Justin", name:"Justin Frontier Tuf — Black & Red Wide Square Toe", price:"$219.99", sale:"$99.99", store:"Cavender's",
+    url:"https://www.cavenders.com/products/justin-mens-frontier-tuf-black-and-red-wide-square-toe-cowboy-boots/JUFN7022.html", img:"assets/boot-frontier.jpg",
+    remote:"https://scontent-lga3-2.xx.fbcdn.net/v/t45.5328-4/863444502_1786394032409303_1558428253502483807_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=657aed&_nc_ohc=X_HRkJcWzDIQ7kNvwFzzYvj&_nc_oc=AdoMhPa-gRXD3GasBINoYIYy1FSxh8Kfw5LpVU7SWBkf6yxVVMhqzNfQWwJRcCg_-eD5GjJVokwUfx4laQjL1zDE&_nc_zt=23&_nc_ht=scontent-lga3-2.xx&_nc_gid=PORhlYNN0dPI1go36wEYsw&oh=00_AQUTZ20mU3bY-h7UfghZtfijWbR5dQs4J0wYoN-E92unUg&oe=6B23172E",
+    note:"The biggest markdown on the boot wall — over half off at Cavender's when checked. Wide square toe, black with red shaft.", tags:["Sale","Square toe"] },
+  { id:"4137187762996894", cat:"hats", brand:"Resistol", name:"Resistol Amarillo Sky 4X Wool Hat — Black", price:"$109.99", sale:null, store:"North 40",
+    url:"https://north40.com/resistol-men-s-amarillo-sky-4x-wool-cowboy-hat-black?sku=V0079926", img:"assets/hat-amarillo.jpg",
+    remote:"https://scontent-lga3-2.xx.fbcdn.net/v/t45.5328-4/753672146_1427450696106846_1743941547724134181_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=657aed&_nc_ohc=J0EyN9ZySHsQ7kNvwElPUP_&_nc_oc=AdrEfezTYTiWTfE3NZuF816MYluwdIIOvtJKIukW8W_6ZSeOkJACtu9AMXJbOUMesImfC2y-cQ4apCo0NFiElgXn&_nc_zt=23&_nc_ht=scontent-lga3-2.xx&_nc_gid=50Y_bPLmbksP4hvQzC6fpw&oh=00_AQWBOfE3M8vRND1z4ik3GGG8gw04iBF23q4-mxmhg_txkQ&oe=6B2300A8",
+    note:"4X wool felt in black — the clean, dress-it-up hat that goes with everything on this page.", tags:["Felt","Wool"] },
+  { id:"8246806765427679", cat:"hats", brand:"Stetson", name:"Stetson 4X Corral Buffalo Felt Hat — Chocolate", price:"$170", sale:null, store:"Scheels",
+    url:"https://www.scheels.com/p/88338306010", img:"assets/hat-corral.jpg",
+    remote:"https://scontent-lga3-3.xx.fbcdn.net/v/t45.5328-4/569320443_2247746462397133_6691920111607701926_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=657aed&_nc_ohc=NimgugKEVKkQ7kNvwFSj4rS&_nc_oc=AdphC4MUihI4tpH5nUrcwGkpiSsqDoM9sglnifuFEN2csmOe2cvs1cq15zrpbCpr3q8aMHajuMHhBMinGaFOcnbW&_nc_zt=23&_nc_ht=scontent-lga3-3.xx&_nc_gid=50Y_bPLmbksP4hvQzC6fpw&oh=00_AQXgP5Fvqaf3FaSL6tzgq2Ah3ivJj6SGCEmT7R1pRcFcdw&oe=6B23018F",
+    note:"Buffalo felt in chocolate brown — pairs straight up with the Rambler or the Dusty.", tags:["Felt","Buffalo"] },
+  { id:"28211702891842712", cat:"hats", brand:"Resistol", name:"Resistol 3X Mustang Trail Cowboy Hat", price:"$140", sale:null, store:"Resistol.com",
+    url:"https://resistol.com/products/mustang-trail-rwmstr-rb4207?variant=40777328754821", img:"assets/hat-mustang.jpg",
+    remote:"https://scontent-lga3-3.xx.fbcdn.net/v/t45.5328-4/869799567_1711464133930598_7534863366164796596_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=657aed&_nc_ohc=Q4MFAFKCqe8Q7kNvwFxtI1e&_nc_oc=AdojfA_CPpR9_iRdgHAMkpy46_bVU8JqRofbKyaPat7QAOBIBx5W5ifNABwZHe_iibk9r5OPaRSKdGgV67ap6VG-&_nc_zt=23&_nc_ht=scontent-lga3-3.xx&_nc_gid=50Y_bPLmbksP4hvQzC6fpw&oh=00_AQUJ0CcChNk_q2T-MUrcUiKQoh7bvJ7C6snYiDeko_I4oA&oe=6B23329C",
+    note:"3X wool trail hat, straight from Resistol. The everyday felt at a mid price.", tags:["Felt"] },
+  { id:"27436242782719076", cat:"hats", brand:"Ariat", name:"Ariat Bangora Cattleman Straw Hat", price:"$47", sale:null, store:"Starr Western Wear",
+    url:"https://starrwesternwear.com/products/ariat-mens-bangora-straw-hat-a73172?variant=47006987878621", img:"assets/hat-bangora.jpg",
+    remote:"https://scontent-lga3-2.xx.fbcdn.net/v/t45.5328-4/671201178_1969282487004584_7014836395932544384_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=657aed&_nc_ohc=7BokRMusvOsQ7kNvwHwiCoD&_nc_oc=AdpvrFRPl1VgSly4o4M3HsQ7PBz6qLFPN8CXDYPGFhUxMRqSmNP_SwTjb-RzLwCWcPAPJM5nZJF-ihAgozu31YXo&_nc_zt=23&_nc_ht=scontent-lga3-2.xx&_nc_gid=50Y_bPLmbksP4hvQzC6fpw&oh=00_AQXPkx1DS1OU0c1VwSoi3kB6vWM6j4wcKa7-ugAv-RzQ7Q&oe=6B230122",
+    note:"Straw cattleman crown — the Florida summer hat. Light, vented, and the cheapest hat here.", tags:["Straw","Summer"] },
+  { id:"27196658920019252", cat:"jeans", brand:"Wrangler", name:"Wrangler Relaxed Bootcut Jean — Admiral Blue", price:"$39.99", sale:null, store:"Wrangler.com",
+    url:"https://www.wrangler.com/shop/mens-relaxed-bootcut-jean-in-admiral-blue-112384565.html", img:"assets/jean-admiral.jpg",
+    remote:"https://scontent-lga3-3.xx.fbcdn.net/v/t45.5328-4/861410167_28873592525628588_637601522424822568_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=657aed&_nc_ohc=3tMXOIdhTPIQ7kNvwFgbAwf&_nc_oc=Adrn9lT8wGus2tm2x9AHUd_jANUT26XG3NehsMzY0AqJK_psDNNv2Nods95fLlBOOspQERgrkgso_S8VDJ5dpsqE&_nc_zt=23&_nc_ht=scontent-lga3-3.xx&_nc_gid=KMvH8psVoj0YRjYrwkC8nw&oh=00_AQWvjmFl5VOz_RRZwluc_N_qrkiimzUVNZT9VRKWz6XVcA&oe=6B2301A2",
+    note:"The budget staple: relaxed fit, proper bootcut hem, under forty bucks at Wrangler.", tags:["Relaxed","Best value"] },
+  { id:"2905971092791457", cat:"jeans", brand:"Wrangler", name:"Wrangler Retro Slim Fit Bootcut Jean — River Wash", price:"$74.99", sale:null, store:"Wrangler.com",
+    url:"https://www.wrangler.com/shop/mens-wrangler-retro-slim-fit-bootcut-jean-in-river-wash-77MWZRW.html", img:"assets/jean-retro-river.jpg",
+    remote:"https://scontent-lga3-1.xx.fbcdn.net/v/t45.5328-4/868936498_1687187696170938_8955009535533905311_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=657aed&_nc_ohc=Ep7eoon-4DkQ7kNvwEJS_vB&_nc_oc=AdoULYJqObtAuSGpDk1bkL24ltxXsM2u_B6QyfU2jFFqF5L-bMFuxhXZgWL6tIabTPhQHW6HJgl5MD2y0q2L8Awd&_nc_zt=23&_nc_ht=scontent-lga3-1.xx&_nc_gid=KMvH8psVoj0YRjYrwkC8nw&oh=00_AQVikkGhNgooUkqdcp_fnnBEb54pje9fGoIJcqN060qEzg&oe=6B2332C1",
+    note:"Slim through the leg with a retro wash — the sharper line for going out.", tags:["Slim"] },
+  { id:"24169530756055975", cat:"jeans", brand:"Ariat", name:"Ariat M4 Hansen Bootcut Jeans — Black", price:"$79.95", sale:null, store:"Cavender's",
+    url:"https://www.cavenders.com/products/ariat-mens-m4-hansen-black-relaxed-mid-rise-bootcut-jeans/10070592.html", img:"assets/jean-hansen.jpg",
+    remote:"https://scontent-lga3-2.xx.fbcdn.net/v/t45.5328-4/580338525_1274696078006405_5810414703382218567_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=657aed&_nc_ohc=gOOcaCz9Hm8Q7kNvwE3PHva&_nc_oc=Ado6OfowveUOlSXV5O6DUU0jaJkvr2K4T3CkDkhuNoBAx7ua51e9X6zDIyD8y-9lsRRxlXNKyEWZ9fdEv-zQk5xT&_nc_zt=23&_nc_ht=scontent-lga3-2.xx&_nc_gid=KMvH8psVoj0YRjYrwkC8nw&oh=00_AQVvCG-aa3n31L4YjbBLboUmD1GRoWxFPxcOUwSXXypbFA&oe=6B230742",
+    note:"M4 relaxed fit in black — dresses the whole outfit up. Mid rise, bootcut hem.", tags:["Relaxed","Black"] },
+  { id:"24183377447954175", cat:"jeans", brand:"Cinch", name:"Cinch Ian Bootcut Jeans — Light Wash", price:"$90", sale:"$59.98", store:"Cavender's",
+    url:"https://www.cavenders.com/products/cinch-mens-ian-light-wash-bootcut-jeans/MB32736001.html", img:"assets/jean-cinch-ian.jpg",
+    remote:"https://scontent-lga3-2.xx.fbcdn.net/v/t45.5328-4/875647706_1100414636201840_3141000190614477551_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=657aed&_nc_ohc=aJPP8CfnknwQ7kNvwF_XFNf&_nc_oc=AdpN7xi3Dk6Q9IEJ9xbpOglSM5cp0T1zF3vmv0CRrqxLdiDJPXQGFIkv-25fPZ5y3eWjMDTJQEKmcSB3WGDZPzFN&_nc_zt=23&_nc_ht=scontent-lga3-2.xx&_nc_gid=KMvH8psVoj0YRjYrwkC8nw&oh=00_AQXPwJAonr01mWkxoT6oP5hNvQotKmfyXDi9yXXKe_LnFw&oe=6B232EDA",
+    note:"Light wash Cinch on sale at Cavender's — an easy summer pair with the straw hat.", tags:["Sale","Light wash"] },
+  { id:"35582645034683003", cat:"shirts", brand:"Wrangler", name:"Wrangler Brushpopper Western Snap Workshirt", price:"$69.99", sale:null, store:"Wrangler.com",
+    url:"https://www.wrangler.com/shop/vintage-inspired-brushpopper-western-snap-workshirt-VI701BP.html", img:"assets/shirt-brushpopper.jpg",
+    remote:"https://scontent-lga3-2.xx.fbcdn.net/v/t45.5328-4/825285205_1615047946743408_8596145161273241380_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=657aed&_nc_ohc=IQnMwIaaOJEQ7kNvwEiPsQS&_nc_oc=AdrBuwKoSsxrXMcZI7J2LkgvuGHCDsYtO9CQHm1vYW9CZdJGReT6pkcb7VLYk8O4IpXTcwBK6geaItRsIEKKu_Yw&_nc_zt=23&_nc_ht=scontent-lga3-2.xx&_nc_gid=T48Cya8DoVFp_t6HZJIv2g&oh=00_AQXOTHY3wXAWUKvgXE5XCqzU-8pWXk8ty2sAe1Xq7x3kqQ&oe=6B231151",
+    note:"Vintage-inspired snap-front workshirt — the classic top half of the outfit.", tags:["Snap front"] },
+  { id:"2066871443421761", cat:"shirts", brand:"Ariat", name:"Ariat Team Logo Long Sleeve Western Shirt — Blue", price:"$74.95", sale:null, store:"Cavender's",
+    url:"https://www.cavenders.com/products/ariat-mens-blue-team-logo-long-sleeve-western-shirt/10017498.html", img:"assets/shirt-ariat-team.jpg",
+    remote:"https://scontent-lga3-3.xx.fbcdn.net/v/t45.5328-4/469956331_553295751019588_4774533728888164194_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=657aed&_nc_ohc=5ozq882CB7sQ7kNvwHrp5xX&_nc_oc=AdqZVvyEkDv-orJtkLI5YM892bZZHlFdNF86g3WBNseo7Q7fV-3rTZxFhoDhuOWdSN1SRGqyp4SHDuDuAEQyAMYn&_nc_zt=23&_nc_ht=scontent-lga3-3.xx&_nc_gid=T48Cya8DoVFp_t6HZJIv2g&oh=00_AQUQEBUEsFA3p3Xidrzrvldb0HMIB0yGxNawji889N_iEg&oe=6B232258",
+    note:"Long-sleeve western shirt in blue with the Ariat team logo — matches the boot wall.", tags:["Long sleeve"] },
+  { id:"24187334227599757", cat:"shirts", brand:"Ariat", name:"Ariat Tooled Leather Western Belt — Brown", price:"$45", sale:null, store:"Cavender's",
+    url:"https://www.cavenders.com/products/ariat-brown-tooled-double-stitched-mens-western-belt/A1012402.html", img:"assets/belt-tooled.jpg",
+    remote:"https://scontent-lga3-1.xx.fbcdn.net/v/t45.5328-4/891844411_2159826681285205_5161830036100477516_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=657aed&_nc_ohc=F71DN9l4YoYQ7kNvwFCyIrY&_nc_oc=Adqvlrt-ftx4g9fL3YIAM1-VJ3Qo3YpqRnvCsoB5qxP0QYT0uia7_QjIVjqjm_ECZdP_bxt4Scnd_RPeKBObfLH0&_nc_zt=23&_nc_ht=scontent-lga3-1.xx&_nc_gid=T48Cya8DoVFp_t6HZJIv2g&oh=00_AQUa1O6hDXt1R-3dvkL05jXEXMdh25MzsJCMqHsEoi6zIw&oe=6B22FFDB",
+    note:"Tooled, double-stitched brown leather — the belt that finishes the Rambler look.", tags:["Belt","Tooled"] },
+  { id:"25216048441408934", cat:"shirts", brand:"Ariat", name:"Ariat Western Belt", price:"$82", sale:"$60", store:"Scheels",
+    url:"https://www.scheels.com/p/70134053421", img:"assets/belt-ariat.jpg",
+    remote:"https://scontent-lga3-3.xx.fbcdn.net/v/t45.5328-4/576457009_886970270506061_4574241317836596890_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=657aed&_nc_ohc=lwni_ntHrLUQ7kNvwGVCv6R&_nc_oc=Adq5UP7tJHIQBBJn1PR3mfKuCqY2CTRtgBnMzQco17mdOyoaBGUuFD70RBHrMww_q3j_KyuST3RROrNxvpC6IdE2&_nc_zt=23&_nc_ht=scontent-lga3-3.xx&_nc_gid=T48Cya8DoVFp_t6HZJIv2g&oh=00_AQX8KEh0NR5gNAJBb1Q7p6m0PEZUnrsbFBu_88CtvpvVvw&oe=6B2300F3",
+    note:"Genuine leather western belt, marked down at Scheels when checked.", tags:["Belt","Sale"] }
+];
+
+function money(s){ return parseFloat(String(s).replace(/[^0-9.]/g,"")) || 0; }
+function effPrice(p){ return p.sale ? p.sale : p.price; }
+function fmt(n){ return "$" + n.toFixed(2); }
+function byId(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
+function record(p){
+  var r = { type:"catalog", product_id:p.id, citation_id:"palmy-"+p.id, url:p.url, name:p.name, image_url:p.remote, retailer_name:p.store, price:p.price, currency:"USD" };
+  if (p.brand) r.brand = p.brand;
+  if (p.sale) r.sale_price = p.sale;
+  return r;
+}
+function priceHTML(p){
+  if (p.sale) return '<span class="price">'+p.sale+'</span><span class="was">'+p.price+'</span>';
+  return '<span class="price">'+p.price+'</span>';
+}
+function tagsHTML(p, isBoot){
+  var t = "";
+  if (isBoot) t += '<span class="tag size8">Order in size 8</span>';
+  if (p.sale) t += '<span class="tag sale">Sale</span>';
+  p.tags.forEach(function(x){ if (x === "Sale" && p.sale) return; t += '<span class="tag">'+x+'</span>'; });
+  return t;
+}
+var saved = {};
+
+/* ---------- Spotlight (3 size-8 hero boots) ---------- */
+(function(){
+  var ids = ["5304385772945529","1717020201753609","28252198004476055"];
+  var grid = document.getElementById("spotGrid");
+  ids.forEach(function(id){
+    var p = byId(id);
+    var el = document.createElement("article");
+    el.className = "spot";
+    el.innerHTML =
+      '<div class="ph"><img src="'+p.img+'" alt="'+p.name+' product photo" loading="lazy"></div>' +
+      '<div class="bd"><div class="tagrow">'+tagsHTML(p,true)+'</div>' +
+      '<h3>'+p.name+'</h3><p>'+p.note+'</p>' +
+      '<div class="price-row">'+priceHTML(p)+'<span class="store">at '+p.store+'</span></div>' +
+      '<a class="card-link" href="'+p.url+'" target="_blank" rel="noopener">See it at '+p.store+' — pick size 8 →</a></div>';
+    var link = el.querySelector(".card-link");
+    if (window.museShopping) window.museShopping.bindProduct(link, record(p));
+    grid.appendChild(el);
+  });
+})();
+
+/* ---------- Catalog grid ---------- */
+var state = { filter:"all", q:"", sort:"featured" };
+function renderGrid(){
+  var grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  var list = PRODUCTS.filter(function(p){
+    if (state.filter === "size8" && p.cat !== "boots") return false;
+    if (state.filter !== "all" && state.filter !== "size8" && p.cat !== state.filter) return false;
+    if (state.q){
+      var hay = (p.name+" "+(p.brand||"")+" "+p.note+" "+p.tags.join(" ")).toLowerCase();
+      if (hay.indexOf(state.q) === -1) return false;
+    }
+    return true;
+  });
+  if (state.sort === "low") list.sort(function(a,b){ return money(effPrice(a))-money(effPrice(b)); });
+  if (state.sort === "high") list.sort(function(a,b){ return money(effPrice(b))-money(effPrice(a)); });
+  if (state.sort === "name") list.sort(function(a,b){ return a.name.localeCompare(b.name); });
+
+  list.forEach(function(p){
+    var a = document.createElement("a");
+    a.className = "card"; a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("aria-label", p.name + " at " + p.store + ", " + effPrice(p));
+    a.innerHTML =
+      '<span class="ph"><img src="'+p.img+'" alt="'+p.name+' product photo" loading="lazy">' +
+      '<button class="heart'+(saved[p.id]?" on":"")+'" type="button" aria-label="Save '+p.name+' to shortlist" aria-pressed="'+(saved[p.id]?"true":"false")+'">♥</button></span>' +
+      '<span class="bd"><span class="tagrow">'+tagsHTML(p, p.cat==="boots")+'</span>' +
+      '<h3>'+p.name+'</h3><p class="note">'+p.note+'</p>' +
+      '<span class="price-row">'+priceHTML(p)+'<span class="store">at '+p.store+'</span></span></span>';
+    var heart = a.querySelector(".heart");
+    heart.addEventListener("click", function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      saved[p.id] = !saved[p.id];
+      if (!saved[p.id]) delete saved[p.id];
+      heart.classList.toggle("on", !!saved[p.id]);
+      heart.setAttribute("aria-pressed", saved[p.id] ? "true" : "false");
+      updateSavedCount();
+    });
+    if (window.museShopping) window.museShopping.bindProduct(a, record(p));
+    grid.appendChild(a);
+  });
+  document.getElementById("emptyState").style.display = list.length ? "none" : "block";
+  document.getElementById("countLine").textContent =
+    "Showing " + list.length + " of " + PRODUCTS.length + " products" +
+    (state.filter === "size8" ? " — every boot here is ordered in size 8 on its store page." : ".");
+}
+function updateSavedCount(){
+  document.getElementById("shortlistCount").textContent = Object.keys(saved).length;
+}
+document.querySelectorAll(".fchip").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll(".fchip").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    btn.setAttribute("aria-pressed","true");
+    state.filter = btn.getAttribute("data-filter");
+    renderGrid();
+  });
+});
+document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value.trim().toLowerCase(); renderGrid(); });
+document.getElementById("sort").addEventListener("change", function(e){ state.sort = e.target.value; renderGrid(); });
+renderGrid();
+
+/* ---------- Outfit builder ---------- */
+function fillSelect(selId, cat, defId){
+  var sel = document.getElementById(selId);
+  PRODUCTS.filter(function(p){ return p.cat === cat; }).forEach(function(p){
+    var o = document.createElement("option");
+    o.value = p.id; o.textContent = p.name + " — " + effPrice(p);
+    sel.appendChild(o);
+  });
+  sel.value = defId;
+  sel.addEventListener("change", renderOutfit);
+}
+function renderOutfit(){
+  var picks = ["selBoot","selHat","selJean","selTop"].map(function(id){ return byId(document.getElementById(id).value); });
+  var total = picks.reduce(function(s,p){ return s + money(effPrice(p)); }, 0);
+  document.getElementById("outfitTotal").textContent = fmt(total);
+  document.getElementById("outfitBreakdown").textContent =
+    picks.map(function(p){ return effPrice(p); }).join(" + ") + " across " +
+    picks.map(function(p){ return p.store; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).length + " store(s). Shipping and tax are set by each store at checkout.";
+  var links = document.getElementById("outfitLinks");
+  links.innerHTML = "";
+  picks.forEach(function(p){
+    var a = document.createElement("a");
+    a.className = "btn btn-ghost"; a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "Buy the " + (p.cat==="boots" ? "boots" : p.cat==="hats" ? "hat" : p.cat==="jeans" ? "jeans" : "shirt / belt") + " at " + p.store;
+    if (window.museShopping) window.museShopping.bindProduct(a, record(p));
+    links.appendChild(a);
+  });
+}
+fillSelect("selBoot","boots","5304385772945529");
+fillSelect("selHat","hats","27436242782719076");
+fillSelect("selJean","jeans","27196658920019252");
+fillSelect("selTop","shirts","35582645034683003");
+renderOutfit();
+
+/* ---------- App preview ---------- */
+function renderPhone(cat){
+  var list = document.getElementById("phoneList");
+  list.innerHTML = "";
+  PRODUCTS.filter(function(p){ return cat==="all" || p.cat===cat; }).forEach(function(p){
+    var a = document.createElement("a");
+    a.className = "prow"; a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = '<img src="'+p.img+'" alt="" loading="lazy"><span><span class="n">'+p.name+'</span><br>' +
+      '<span class="p">'+effPrice(p)+'</span> <span class="s">at '+p.store+(p.cat==="boots" ? " · order size 8" : "")+'</span></span>';
+    if (window.museShopping) window.museShopping.bindProduct(a, record(p));
+    list.appendChild(a);
+  });
+}
+document.querySelectorAll(".ptab").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll(".ptab").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    btn.setAttribute("aria-pressed","true");
+    renderPhone(btn.getAttribute("data-pfilter"));
+  });
+});
+renderPhone("all");
+</script>
+</body>
+</html>
